@@ -31,3 +31,6 @@ Thumbs.db
 *.bak
 *.dump
 
+# ESP32 local configuration
+firmware/secrets.h
+

@@ -6,6 +6,7 @@ OTMİ; sensörlerden TCP üzerinden veri alan, verileri PostgreSQL'de saklayan, 
 
 - `backend/`: Python, FastAPI, TCP sensör sunucusu ve PostgreSQL erişimi
 - `frontend/`: .NET 8 Windows Forms masaüstü arayüzü
+- `firmware/`: ESP32 sensör okuma ve TCP veri gönderme kodu
 
 Backend, sensör bağlantılarını `1201` portunda dinler ve REST API'yi `8000` portunda çalıştırır. Gerekli tablolar ilk çalıştırmada otomatik oluşturulur.
 
@@ -63,6 +64,12 @@ Backend çalışırken örnek sensör verisi göndermek için:
 cd backend
 python test_sensor_sender.py
 ```
+
+## ESP32 kurulumu
+
+`firmware/secrets.example.h` dosyasını aynı klasörde `secrets.h` adıyla kopyalayın. Wi-Fi bilgilerini ve backend sunucusunun yerel IP adresini bu dosyada düzenleyin. `secrets.h` gizli bağlantı bilgileri içerdiği için Git tarafından yok sayılır.
+
+Arduino IDE'de ESP32 kart paketini ve DHT sensor library bağımlılığını kurduktan sonra `firmware/esp_code.ino` dosyasını karta yükleyin. Firmware, DHT21, MQ-2 ve MQ-8 sensörlerinden okuduğu verileri backend'in `1201` numaralı TCP portuna gönderir.
 
 ## Güvenlik
 
